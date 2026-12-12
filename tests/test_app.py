@@ -104,4 +104,5 @@ class SchedulerAppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
 
-if __ (False) else unittest.main()
+if __name__ == "__main__":
+    unittest.main()
