@@ -18,8 +18,8 @@ erDiagram
  AVAILABILITY { int availability_id PK int tutor_id FK }
  APPOINTMENTS { int appointment_id PK int student_id FK int tutor_id FK int subject_id FK int availability_id FK }
  APPOINTMENT_NOTES { int note_id PK int appointment_id FK int author_user_id FK }
- REVIEWS { int review_id PK int appointment_id FK int student_id FK int tutor_id FK }
+ REVIEWS { int review_id PK int appointment_id FK }
 ```
 
 ## Normalization
-1NF: atomic values and primary keys. 2NF: non-key attributes depend on the whole key; profile details are separated from users. 3NF: subject names are stored once in subjects; user identity is stored once in users; appointment data references these entities rather than repeating descriptive attributes. Foreign keys preserve relationships.
+1NF: atomic values and primary keys. 2NF: non-key attributes depend on the whole key; profile details are separated from users. 3NF: subject names are stored once in subjects; user identity is stored once in users; appointment data references these entities rather than repeating descriptive attributes. Reviews reference the appointment only, so student and tutor are derived through the appointment rather than redundantly stored. Foreign keys preserve relationships.
