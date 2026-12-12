@@ -20,7 +20,9 @@ FROM tutor_profiles tp JOIN users u ON u.user_id=tp.tutor_id
 LEFT JOIN reviews r ON r.tutor_id=tp.tutor_id
 GROUP BY tp.tutor_id,u.first_name,u.last_name;
 
--- CREATE example (use a new valid user ID in a test database)
+-- CREATE example: add the parent user before its student profile
+INSERT INTO users(user_id,first_name,last_name,email,role)
+VALUES (99,'Sample','Student','sample.student@example.com','student');
 INSERT INTO student_profiles(student_id,grade_level,learning_goals)
 VALUES (99,'College','Sample goal');
 -- UPDATE example
