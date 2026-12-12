@@ -17,7 +17,8 @@ ORDER BY a.scheduled_at;
 SELECT u.first_name,u.last_name,COUNT(r.review_id) AS review_count,
        ROUND(AVG(r.rating),2) AS average_rating
 FROM tutor_profiles tp JOIN users u ON u.user_id=tp.tutor_id
-LEFT JOIN reviews r ON r.tutor_id=tp.tutor_id
+LEFT JOIN appointments a ON a.tutor_id=tp.tutor_id
+LEFT JOIN reviews r ON r.appointment_id=a.appointment_id
 GROUP BY tp.tutor_id,u.first_name,u.last_name;
 
 -- CREATE example: add the parent user before its student profile
