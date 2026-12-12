@@ -20,6 +20,7 @@ def index():
     sort = request.args.get("sort", "scheduled_at")
     if sort not in {"scheduled_at", "status", "subject_name"}:
         sort = "scheduled_at"
+    sort_column = {"scheduled_at": "a.scheduled_at", "status": "a.status", "subject_name": "sub.subject_name"}[sort]
     with connect() as db:
         tutors = db.execute("""SELECT u.user_id,u.first_name,u.last_name,u.email,t.hourly_rate,t.location,t.bio
             FROM tutor_profiles t JOIN users u ON u.user_id=t.tutor_id
@@ -30,7 +31,7 @@ def index():
             FROM appointments a JOIN users s ON s.user_id=a.student_id
             JOIN users t ON t.user_id=a.tutor_id JOIN subjects sub ON sub.subject_id=a.subject_id
             WHERE (?='' OR s.first_name LIKE ? OR t.first_name LIKE ? OR sub.subject_name LIKE ?)
-            ORDER BY a.{sort}""", (q,f"%{q}%",f"%{q}%",f"%{q}%")).fetchall()
+            ORDER BY {sort_column}""", (q,f"%{q}%",f"%{q}%",f"%{q}%")).fetchall()
         students = db.execute("SELECT u.user_id,u.first_name,u.last_name FROM student_profiles p JOIN users u ON u.user_id=p.student_id ORDER BY u.last_name").fetchall()
         subjects = db.execute("SELECT * FROM subjects ORDER BY subject_name").fetchall()
     return render_template("index.html", tutors=tutors, appointments=appointments, students=students, subjects=subjects, q=q, sort=sort)
