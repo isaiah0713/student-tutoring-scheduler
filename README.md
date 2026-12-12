@@ -22,6 +22,10 @@ A student support web application for discovering tutors and managing tutoring a
 ## Database
 The SQLite schema contains eight related tables: users, subjects, tutor_profiles, student_profiles, availability, appointments, appointment_notes, and reviews. Primary keys, foreign keys, unique constraints, CHECK constraints, and indexes support data integrity. See the ER diagram, schema, sample data, and query examples in the database and docs folders.
 
+## Run automated tests
+
+After installing dependencies, run `python -m unittest discover -s tests -v`. GitHub Actions also runs these tests for pushes to the project branch and pull requests targeting `main`.
+
 ## Project documentation
 - Proposal: docs/PROJECT_PROPOSAL.md
 - ER diagram and normalization: docs/ER_DIAGRAM.md
